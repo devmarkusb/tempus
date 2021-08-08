@@ -20,7 +20,4 @@ public interface RecentSearchDao {
 
     @Delete
     void delete(RecentSearch search);
-
-    @Query("DELETE FROM recent_search")
-    void deleteAll();
 }
