@@ -5,20 +5,22 @@
         <item>Domyślny systemu</item>
     </string-array>
     <string-array name="theme_list_values">
-        <item>jasny</item>
-        <item>ciemny</item>
-        <item>domyślny</item>
+        <item>light</item>
+        <item>dark</item>
+        <item>default</item>
     </string-array>
-
+	
     <string-array name="pref_cache_size_titles">
         <item>Duży</item>
         <item>Średni</item>
         <item>Mały</item>
+        <item>Bardzo duży (1 GiB)</item>
     </string-array>
     <string-array name="pref_cache_size_values">
         <item>500</item>
         <item>250</item>
         <item>125</item>
+        <item>1024</item>
     </string-array>
 
     <string-array name="pref_image_size_titles">
@@ -38,6 +40,8 @@
         <item>256 MiB</item>
         <item>512 MiB</item>
         <item>1024 MiB</item>
+        <item>2048 MiB</item>
+        <item>4096 MiB</item>
     </string-array>
     <string-array name="streaming_cache_size_values">
         <item>0</item>
@@ -45,6 +49,8 @@
         <item>256</item>
         <item>512</item>
         <item>1024</item>
+        <item>2048</item>
+        <item>4096</item>
     </string-array>
 
     <string-array name="max_bitrate_wifi_list_titles">
@@ -179,17 +185,6 @@
         <item>flac</item>
     </string-array>
 
-    <string-array name="queue_syncing_countdown_titles">
-        <item>Dziesięć sekund</item>
-        <item>Pięć sekund</item>
-        <item>Dwie sekundy</item>
-    </string-array>
-    <string-array name="queue_syncing_countdown_values">
-        <item>10</item>
-        <item>5</item>
-        <item>2</item>
-    </string-array>
-
     <string-array name="rounded_corner_size_titles">
         <item>Duży</item>
         <item>Średni</item>
@@ -227,26 +222,56 @@
         <item>3</item>
     </string-array>
 
-    <string-array name="buffering_strategy_titles">
-        <item>Minimalna</item>
-        <item>Średnia</item>
-        <item>Agresywna</item>
-        <item>Ekstremalna</item>
+    <string-array name="song_preload_buffer_titles">
+        <item>5 sekund</item>
+        <item>30 sekund</item>
+        <item>1 minuta</item>
+        <item>3 minuty</item>
+        <item>5 minut</item>
     </string-array>
-    <string-array name="buffering_strategy_values">
-        <item>.1</item>
+    <string-array name="song_preload_buffer_values">
+        <item>5</item>
+        <item>30</item>
+        <item>60</item>
+        <item>180</item>
+        <item>600</item>
+    </string-array>
+
+
+    <string-array name="precache_tracks_titles">
+        <item>Wyłączone</item>
+        <item>Następny utwór</item>
+        <item>Następne 2 utwory</item>
+        <item>Następne 3 utwory</item>
+        <item>Następnych 5 utworów</item>
+    </string-array>
+    <string-array name="precache_tracks_values">
+        <item>0</item>
         <item>1</item>
-        <item>4</item>
-        <item>8</item>
+        <item>2</item>
+        <item>3</item>
+        <item>5</item>
     </string-array>
-    
+	
    <string-array name="playlist_sort_option_titles">
-        <item>Po nazwie</item>
-        <item>Losowo</item>
+        <item>@string/menu_sort_name</item>
+        <item>@string/menu_sort_random</item>
+        <item>@string/menu_sort_date_created</item>
+        <item>@string/menu_sort_song_count</item>
+        <item>@string/playlist_sort_pinned</item>
+        <item>@string/playlist_sort_last_played</item>
+        <item>@string/playlist_sort_last_updated</item>
+        <item>@string/playlist_sort_both</item>
     </string-array>
     <string-array name="playlist_sort_option_values">
         <item>ORDER_BY_NAME</item>
         <item>ORDER_BY_RANDOM</item>
+		<item>ORDER_BY_DATE</item>
+        <item>ORDER_BY_SONGS</item>
+        <item>ORDER_BY_PINNED</item>
+        <item>ORDER_BY_LAST_PLAYED</item>
+        <item>ORDER_BY_LAST_UPDATED</item>
+        <item>ORDER_BY_BOTH</item>
     </string-array>
     
     <string-array name="skip_min_star_rating_titles">
@@ -292,7 +317,20 @@
         <item>3</item>
         <item>2</item>
     </string-array>
-    
+
+	    <string-array name="selected_equalizer_entries">
+        <item>Domyślny</item>
+        <item>Wbudowany</item>
+        <item>Zewnętrzny</item>
+        <item>Parametryczny (AutoEq)</item>
+    </string-array>
+    <string-array name="selected_equalizer_values">
+        <item>0</item>
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+    </string-array>
+	
     <string-array name="aa_tab_titles">
         <item>Nie wyświetlaj</item>
         <item>Strona główna</item>
@@ -305,10 +343,9 @@
         <item>Foldery</item>
         <item>Najczęściej odtwarzane albumy</item>
         <item>Dodane albumy</item>
-        <item>Utwory oznaczone gwiazdką</item>
-        <item>Albumy oznaczone gwiazdką</item>
-        <item>Wykonawcy oznaczeni gwiazdką</item>
-        <item>Losowe</item>
+        <item>Dla ciebie</item>
+        <item>Oznaczone gwiazdką</item>
+        <item>Utwory</item>
 		<item>Gatunki</item>
     </string-array>
     <string-array name="aa_tab_values">
@@ -331,5 +368,12 @@
         <item>15</item>
 		<item>16</item>
     </string-array>
+
 	
+    <string-array name="custom_commands_titles">
+        <item>Serce</item>
+        <item>Powtarzanie</item>
+        <item>Odtwarzanie losowe</item>
+        <item>Natychmiastowy mix</item>
+    </string-array>
 </resources>

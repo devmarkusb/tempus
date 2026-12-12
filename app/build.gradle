@@ -1,6 +1,8 @@
-apply plugin: 'com.android.application'
-apply plugin: 'kotlin-android'
-apply plugin: 'kotlin-parcelize'
+plugins {
+    alias(libs.plugins.android.application)
+    alias(libs.plugins.kotlin.parcelize)
+    alias(libs.plugins.kotlin.compose)
+}
 
 def playApplicationIdOverride = project.findProperty("playApplicationId")?.toString()
 def versionCodeOverride = project.findProperty("versionCodeOverride")?.toString()
@@ -11,15 +13,18 @@ def playKeyPassword = System.getenv("PLAY_KEY_PASSWORD")
 def playSigningEnabled = playKeystoreFile != null && !playKeystoreFile.isBlank()
 
 android {
-    compileSdk 36
-    buildToolsVersion = '36.0.0'
+    namespace = 'com.eddyizm.tempus'
+    //noinspection GradleDependency
+    compileSdk = 37
+    buildToolsVersion = '36.1.0'
 
     defaultConfig {
         minSdkVersion 24
-        targetSdk 36
+        //noinspection OldTargetApi
+        targetSdk = 37
 
-        versionCode = versionCodeOverride ? Integer.parseInt(versionCodeOverride) : 25
-        versionName '4.14.1'
+        versionCode = versionCodeOverride ? Integer.parseInt(versionCodeOverride) : 55
+        versionName '4.34.0'
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
 
         javaCompileOptions {
@@ -30,16 +35,18 @@ android {
                 ]
             }
         }
+    }
 
+    testOptions {
+        unitTests.returnDefaultValues = true
     }
 
     splits {
         abi {
-            enable true
+            enable = true
             reset()
             //noinspection ChromeOsAbiSupport
-            include 'armeabi-v7a', 'arm64-v8a'
-            universalApk false
+            universalApk = true
         }
     }
 
@@ -60,9 +67,13 @@ android {
 
         degoogled {
             dimension = "default"
-            applicationId "org.cismypa.tempusvoicecontrol"
+            applicationId = "org.cismypa.tempusvoicecontrol"
         }
 
+        play {
+            dimension = "default"
+            applicationId = playApplicationIdOverride ?: 'org.cismypa.tempusvoicecontrol'
+        }
     }
 
     signingConfigs {
@@ -81,9 +92,9 @@ android {
 
     buildTypes {
         release {
-            shrinkResources true
-            minifyEnabled true
-            debuggable false
+            shrinkResources = true
+            minifyEnabled = true
+            debuggable = false
             if (playSigningEnabled) {
                 signingConfig = signingConfigs.playRelease
             }
@@ -91,69 +102,117 @@ android {
         }
 
         debug {
-            applicationIdSuffix ".debug"
-            debuggable true
+            applicationIdSuffix = ".debug"
+            debuggable = true
         }
     }
 
-    compileOptions {
-        sourceCompatibility JavaVersion.VERSION_1_8
-        targetCompatibility JavaVersion.VERSION_1_8
-    }
-
-    kotlinOptions {
-        jvmTarget = "1.8"
-    }
-
     buildFeatures {
-        viewBinding true
-        buildConfig true
+        viewBinding = true
+        buildConfig = true
+        compose = true
     }
 
-    namespace 'com.cappielloantonio.tempo'
+    lint {
+        baseline = file("lint-baseline.xml")
+        disable += "MissingTranslation"
+    }
+
+    sourceSets {
+        play {
+            java.srcDirs += ['src/tempus/java']
+            kotlin.srcDirs += ['src/tempus/java']
+            res.srcDirs += ['src/tempus/res']
+        }
+    }
 }
 
 dependencies {
     implementation files('../libs/lib-decoder-ffmpeg-release.aar')
 
     // AndroidX
-    implementation 'androidx.constraintlayout:constraintlayout:2.2.0'
-    implementation 'androidx.coordinatorlayout:coordinatorlayout:1.2.0'
-    implementation 'androidx.preference:preference-ktx:1.2.1'
-    implementation 'androidx.navigation:navigation-fragment-ktx:2.8.6'
-    implementation 'androidx.navigation:navigation-ui-ktx:2.8.6'
-    implementation 'androidx.recyclerview:recyclerview:1.4.0'
-    implementation 'androidx.room:room-runtime:2.6.1'
-    implementation 'androidx.core:core-splashscreen:1.0.1'
-    implementation 'androidx.appcompat:appcompat:1.7.0'
-    implementation "androidx.swiperefreshlayout:swiperefreshlayout:1.2.0"
+    implementation libs.androidx.activity
+    implementation libs.androidx.activity.ktx
+    implementation libs.androidx.annotation
+    implementation libs.androidx.constraintlayout
+    implementation libs.androidx.coordinatorlayout
+    implementation libs.androidx.lifecycle.livedata.ktx
+    implementation libs.androidx.lifecycle.viewmodel.ktx
+    implementation libs.androidx.preference.ktx
+    implementation libs.androidx.navigation.fragment.ktx
+    implementation libs.androidx.navigation.ui.ktx
+    implementation libs.androidx.recyclerview
+    implementation libs.androidx.room.runtime
+    implementation libs.androidx.splashscreen
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.swiperefreshlayout
+
+    // Compose
+    implementation platform(libs.androidx.compose.bom)
+    implementation libs.androidx.compose.runtime
+    implementation libs.androidx.compose.ui
+    implementation libs.androidx.compose.ui.graphics
+    implementation libs.androidx.compose.ui.tooling.preview
+    implementation libs.androidx.compose.foundation
+    implementation libs.androidx.compose.material3
+    implementation libs.androidx.compose.runtime.livedata
+    implementation libs.reorderable
+    debugImplementation libs.androidx.compose.ui.tooling
 
     // Android Material
-    implementation 'com.google.android.material:material:1.10.0'
+    implementation libs.material
 
     // Glide
-    implementation 'com.github.bumptech.glide:glide:4.16.0'
-    implementation 'com.github.bumptech.glide:annotations:4.16.0'
+    implementation libs.glide
+    implementation libs.glide.annotations
+    implementation libs.glide.compose
+    annotationProcessor libs.glide.compiler
 
     // Media3
-    implementation 'androidx.media3:media3-session:1.8.0'
-    implementation 'androidx.media3:media3-common:1.8.0'
-    implementation 'androidx.media3:media3-exoplayer:1.8.0'
-    implementation 'androidx.media3:media3-ui:1.8.0'
-    implementation 'androidx.media3:media3-exoplayer-hls:1.8.0'
-    tempusImplementation 'androidx.media3:media3-cast:1.8.0'
+    implementation libs.media3.session
+    implementation libs.media3.common
+    implementation libs.media3.exoplayer
+    implementation libs.media3.ui
+    implementation libs.media3.exoplayer.hls
+    implementation libs.media3.datasource.okhttp
+    tempusImplementation libs.media3.cast
+    playImplementation libs.media3.cast
 
+    // Route picker. Pulled in transitively by the Cast SDK for the tempus flavor
+    // already; declared here at the same version so the degoogled flavor has it too.
+    implementation libs.mediarouter
 
-    annotationProcessor 'com.github.bumptech.glide:compiler:4.16.0'
-    annotationProcessor 'androidx.room:room-compiler:2.6.1'
+    // Room Compiler
+    annotationProcessor libs.androidx.room.compiler
 
     // Retrofit
-    implementation 'com.squareup.retrofit2:retrofit:2.11.0'
-    implementation 'com.squareup.okhttp3:logging-interceptor:5.0.0-alpha.14'
-    implementation 'com.squareup.retrofit2:converter-gson:2.11.0'
+    implementation libs.retrofit
+    implementation libs.retrofit.converter.gson
+    implementation libs.okhttp.logging
+
+    // Misc
+    implementation libs.sdp.android
+    implementation libs.customactivityoncrash
+    implementation(libs.shimmer) {
+        artifact {
+            name = 'shimmer'
+            type = 'aar'
+        }
+    }
+    implementation libs.kotlin.metadata
+    implementation(libs.colorpickerview)
+
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.mockito:mockito-core:5.12.0'
+    testImplementation 'org.mockito.kotlin:mockito-kotlin:5.4.0'
+    testImplementation 'androidx.arch.core:core-testing:2.2.0'
+
+    androidTestImplementation libs.androidx.test.ext.junit
+    androidTestImplementation libs.androidx.test.runner
 }
+
 java {
     toolchain {
-        languageVersion = JavaLanguageVersion.of(17)
+        languageVersion = JavaLanguageVersion.of(21)
     }
 }

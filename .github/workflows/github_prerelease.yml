@@ -3,17 +3,17 @@ name: Prerelease Development Build
 on:
   push:
     tags:
-      - 'v*-dev'  # Matches tags like v4.12.0-dev, v1.2.3-dev, etc.
+      - 'v*-dev*'  # Matches tags like v4.12.0-dev2, v1.2.3-dev-4, etc.
 
 jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - name: Setup JDK 17
+      - name: Setup JDK 21
         uses: actions/setup-java@v4
         with:
           distribution: 'zulu'
-          java-version: '17'
+          java-version: '21'
 
       - uses: actions/checkout@v3
         with:
@@ -36,17 +36,29 @@ jobs:
           bash ./gradlew assembleTempusDebug
           bash ./gradlew assembleDegoogledDebug
 
-      - name: Prepare APKs
-        run: |
-          mkdir -p prerelease-artifacts
-          
-          # Copy and rename Tempus APK with version from tag
-          cp app/build/outputs/apk/tempus/debug/*arm64-v8a*.apk ./prerelease-artifacts/app-tempus-arm64-v8a-${{ github.ref_name }}.apk 2>/dev/null || true
-          
-          # Copy and rename Degoogled APK with version from tag
-          cp app/build/outputs/apk/degoogled/debug/*arm64-v8a*.apk ./prerelease-artifacts/app-degoogled-arm64-v8a-${{ github.ref_name }}.apk 2>/dev/null || true
-          
-          echo "Prepared APKs with version: ${{ github.ref_name }}"
+      - name: Sign Tempus Debug APK
+        id: sign_tempus
+        uses: r0adkll/sign-android-release@v1
+        with:
+          releaseDirectory: app/build/outputs/apk/tempus/debug
+          signingKeyBase64: ${{ secrets.KEYSTORE_BASE64 }}
+          alias: ${{ secrets.KEY_ALIAS_GITHUB }}
+          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEY_PASSWORD_GITHUB }}
+        env:
+          BUILD_TOOLS_VERSION: "36.0.0"
+
+      - name: Sign Degoogled Debug APK
+        id: sign_degoogled
+        uses: r0adkll/sign-android-release@v1
+        with:
+          releaseDirectory: app/build/outputs/apk/degoogled/debug
+          signingKeyBase64: ${{ secrets.KEYSTORE_BASE64 }}
+          alias: ${{ secrets.KEY_ALIAS_GITHUB }}
+          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
+          keyPassword: ${{ secrets.KEY_PASSWORD_GITHUB }}
+        env:
+          BUILD_TOOLS_VERSION: "36.0.0"
 
       - name: Create Prerelease
         uses: softprops/action-gh-release@v1
@@ -57,10 +69,12 @@ jobs:
           body: |
             Development prerelease from commit ${{ github.sha }}
             
-            **Note:** This is a prerelease and may be unstable. We will add a link so you can capture debug logs to help us find issues/bugs.
+            **Note:** This is a prerelease and may be unstable. 
             **Branch:** development
-            **Architecture:** 64-bit only (arm64-v8a)
-            **Build type:** Debug (unsigned)
+            **Architecture:** 32/64-bit Universal apk
+            **Build type:** Debug (signed with release keystore)
           draft: false
           prerelease: true
-          files: ./prerelease-artifacts/*.apk
+          files: |
+            app/build/outputs/apk/tempus/debug/*-signed.apk
+            app/build/outputs/apk/degoogled/debug/*-signed.apk

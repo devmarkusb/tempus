@@ -14,11 +14,13 @@
         <item>Alta</item>
         <item>Média</item>
         <item>Baixa</item>
+        <item>Extra alta (1 GiB)</item>
     </string-array>
     <string-array name="pref_cache_size_values">
         <item>500</item>
         <item>250</item>
         <item>125</item>
+        <item>1024</item>
     </string-array>
 
     <string-array name="pref_image_size_titles">
@@ -164,17 +166,6 @@
         <item>flac</item>
     </string-array>
 
-    <string-array name="queue_syncing_countdown_titles">
-        <item>Dez segundos</item>
-        <item>Cinco segundos</item>
-        <item>Dois segundos</item>
-    </string-array>
-    <string-array name="queue_syncing_countdown_values">
-        <item>10</item>
-        <item>5</item>
-        <item>2</item>
-    </string-array>
-
     <string-array name="rounded_corner_size_titles">
         <item>Alta</item>
         <item>Média</item>
@@ -210,19 +201,6 @@
         <item>1</item>
         <item>2</item>
         <item>3</item>
-    </string-array>
-
-    <string-array name="buffering_strategy_titles">
-        <item>Mínimo</item>
-        <item>Moderado</item>
-        <item>Agressivo</item>
-        <item>Extremo</item>
-    </string-array>
-    <string-array name="buffering_strategy_values">
-        <item>.1</item>
-        <item>1</item>
-        <item>4</item>
-        <item>8</item>
     </string-array>
 
     <string-array name="skip_min_star_rating_titles">
