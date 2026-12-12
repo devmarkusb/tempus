@@ -18,6 +18,7 @@ import com.eddyizm.tempus.ui.fragment.SearchFragment;
 import java.util.ArrayList;
 import java.util.List;
 
+@UnstableApi
 public class SearchViewModel extends AndroidViewModel {
     private static final String TAG = "SearchViewModel";
 
